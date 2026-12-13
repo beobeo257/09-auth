@@ -42,10 +42,10 @@ export async function proxy(request: NextRequest) {
               path: parsed.path,
               maxAge: parsed.maxAge,
             };
-            if (parsed.name === "accessToken") {
+            if (parsed.name === "accessToken" && parsed.value) {
               response.cookies.set("accessToken", parsed.value, options);
             }
-            if (parsed.name === "refreshToken") {
+            if (parsed.name === "refreshToken" && parsed.value) {
               response.cookies.set("refreshToken", parsed.value, options);
             }
           }
