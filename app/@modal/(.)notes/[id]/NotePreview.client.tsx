@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useParams, useRouter } from 'next/navigation';
-import { useQuery } from '@tanstack/react-query';
-import { fetchNoteById } from '@/lib/api';
-import Modal from '@/components/Modal/Modal';
-import css from './NotePreview.module.css';
+import { useParams, useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+import { fetchNoteById } from "@/lib/api/clientApi";
+import Modal from "@/components/Modal/Modal";
+import css from "./NotePreview.module.css";
 
 export default function NotePreviewClient() {
   const { id } = useParams<{ id: string }>();
@@ -15,7 +15,7 @@ export default function NotePreviewClient() {
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ['note', id],
+    queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
     refetchOnMount: false,
   });
@@ -41,11 +41,7 @@ export default function NotePreviewClient() {
               {new Date(note.createdAt).toLocaleDateString()}
             </p>
           </div>
-          <button
-            type="button"
-            className={css.backBtn}
-            onClick={handleClose}
-          >
+          <button type="button" className={css.backBtn} onClick={handleClose}>
             Close
           </button>
         </div>
